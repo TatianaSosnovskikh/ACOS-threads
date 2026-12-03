@@ -5,4 +5,4 @@
 
 using namespace std;
 
-vector<string> readFile(const string& filename);
+vector<string> readFile(const string &filename);
