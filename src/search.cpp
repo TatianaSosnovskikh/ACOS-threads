@@ -18,3 +18,19 @@ vector<int> simpleSearch(
 
     return result;
 }
+
+int countMatches(
+    const vector<string> &data,
+    const string &pattern)
+{
+    int count = 0;
+
+    for (int i = 0; i < data.size(); i++)
+    {
+        if (data[i].find(pattern) != string::npos)
+        {
+            count++;
+        }
+    }
+    return count;
+}

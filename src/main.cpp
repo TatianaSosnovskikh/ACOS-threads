@@ -42,6 +42,5 @@ int main()
     {
         cout << number << ": " << data[number - 1] << endl;
     }
-
     return 0;
 }

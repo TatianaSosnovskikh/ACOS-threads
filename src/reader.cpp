@@ -1,21 +1,30 @@
 #include "reader.h"
 
 #include <fstream>
+#include <iostream>
 
 using namespace std;
 
 vector<string> readFile(const string &filename)
 {
-    vector<string> data;
-
     ifstream file(filename);
+
+    vector<string> lines;
+
+    if (!file.is_open())
+    {
+        cerr << "Error: cannot open file " << filename << endl;
+        return lines;
+    }
 
     string line;
 
     while (getline(file, line))
     {
-        data.push_back(line);
+        lines.push_back(line);
     }
 
-    return data;
+    file.close();
+
+    return lines;
 }
