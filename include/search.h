@@ -5,6 +5,6 @@
 
 using namespace std;
 
-vector<int> search(
+vector<int> simpleSearch(
     const vector<string> &data,
     const string &pattern);
