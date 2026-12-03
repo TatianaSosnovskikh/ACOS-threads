@@ -24,7 +24,5 @@ vector<string> readFile(const string &filename)
         lines.push_back(line);
     }
 
-    file.close();
-
     return lines;
 }
