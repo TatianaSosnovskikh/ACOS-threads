@@ -3,15 +3,17 @@
 #include <string>
 #include <vector>
 
-std::vector<std::string> find_substring_sequential(
-    const std::vector<std::string>& lines,
-    const std::string& pattern);
+using namespace std;
 
-std::vector<std::string> find_substring_parallel(
-    const std::vector<std::string>& lines,
-    const std::string& pattern,
+vector<string> find_substring_sequential(
+    const vector<string>& lines,
+    const string& pattern);
+
+vector<string> find_substring_parallel(
+    const vector<string>& lines,
+    const string& pattern,
     int num_threads);
 
-std::vector<int> simpleSearch(
-    const std::vector<std::string>& data,
-    const std::string& pattern);
+vector<int> simpleSearch(
+    const vector<string>& data,
+    const string& pattern);
