@@ -19,3 +19,12 @@ add_executable(test_search
     src/search.cpp
 )
 add_test(NAME SearchTests COMMAND test_search)
+
+add_executable(benchmark
+    benchmark/benchmark.cpp
+    src/search.cpp
+)
+
+set_target_properties(benchmark PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+)
