@@ -10,7 +10,6 @@
 
 using namespace std;
 
-// Создаём тестовый набор строк
 vector<string> generate_data(size_t size)
 {
     vector<string> data;
@@ -31,7 +30,6 @@ vector<string> generate_data(size_t size)
     return data;
 }
 
-// Измеряем время выполнения функции
 template <typename Func>
 double measure_time(Func func)
 {
@@ -41,7 +39,7 @@ double measure_time(Func func)
     {
         auto start = chrono::steady_clock::now();
 
-        vector<string> result = func();
+        vector<size_t> result = func();
 
         auto end = chrono::steady_clock::now();
 
@@ -94,45 +92,30 @@ int main()
             return find_substring_sequential(data, pattern);
             });
 
-        vector<string> sequential_result =
-            find_substring_sequential(data, pattern);
-
         cout << "Sequential time: " << sequential_time << " ms" << endl;
 
         for (int threads : thread_counts)
         {
-            double elapsed_time;
+            double elapsed_time = measure_time([&]() { 
+                return find_substring_parallel(data, pattern, threads); 
+            });
 
-            vector<string> result;
-
-            if (threads == 1)
-            {
-                elapsed_time = sequential_time;
-                result = sequential_result;
-            }
-            else
-            {
-                elapsed_time = measure_time([&]() {
-                    return find_substring_parallel(data, pattern, threads);
-                    });
-
-                result = find_substring_parallel(data, pattern, threads);
-            }
+            vector<size_t> result = find_substring_parallel(data, pattern, threads);
 
             double speedup = sequential_time / elapsed_time;
 
             cout << threads << " threads: "
-                << elapsed_time << " ms"
-                << ", speedup: " << speedup
-                << ", matches: " << result.size()
-                << endl;
+                 << elapsed_time << " ms"
+                 << ", speedup: " << speedup
+                 << ", matches: " << result.size()
+                 << endl;
 
             file << size << ","
-                << threads << ","
-                << elapsed_time << ","
-                << speedup << ","
-                << result.size()
-                << "\n";
+                 << threads << ","
+                 << elapsed_time << ","
+                 << speedup << ","
+                 << result.size()
+                 << "\n";
         }
     }
 

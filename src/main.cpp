@@ -1,4 +1,7 @@
 #include <iostream>
+#include <chrono>
+#include <string>
+#include <vector>
 
 #include "reader.h"
 #include "search.h"
@@ -24,23 +27,40 @@ int main()
     cout << "Enter substring: ";
     getline(cin, pattern);
 
-    vector<int> result = simpleSearch(data, pattern);
+    int mode = 1;
+    cout << "Select mode (1 - sequential, 2 - parallel): ";
+    cin >> mode;
+
+    int num_threads = 1;
+    if (mode == 2)
+    {
+        cout << "Enter number of threads: ";
+        cin >> num_threads;
+    }
+
+    auto start = chrono::steady_clock::now();
+
+    vector<size_t> result = (mode == 2) ? find_substring_parallel(data, pattern, num_threads) : find_substring_sequential(data, pattern);
+
+    auto end = chrono::steady_clock::now();
+    chrono::duration<double, milli> elapsed = end - start;
 
     cout << endl;
+    cout << "Elapsed time: " << elapsed.count() << " ms" << endl;
     cout << "Occurrences: " << result.size() << endl;
     cout << "Lines:" << endl;
 
-    for (int number : result)
+    for (size_t index : result)
     {
-        cout << number << endl;
+        cout << (index + 1) << endl;
     }
 
     cout << endl;
     cout << "Matching lines:" << endl;
 
-    for (int number : result)
+    for (size_t index : result)
     {
-        cout << number << ": " << data[number - 1] << endl;
+        cout << (index + 1) << ": " << data[index] << endl;
     }
     return 0;
 }

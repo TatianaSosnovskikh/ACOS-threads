@@ -1,0 +1,12 @@
+2026-12-16 10:00:01 [INFO] Kernel scheduler initialized successfully
+2026-12-16 10:00:02 [WARN] High memory pressure detected on node 0
+2026-12-16 10:00:03 [ERROR] Thread synchronization timeout in worker_pool
+2026-12-16 10:00:04 [INFO] Virtual memory paging daemon started
+2026-12-16 10:00:05 [DEBUG] Context switch latency: 1.4 microseconds
+2026-12-16 10:00:06 [ERROR] Deadlock avoided in mutex_lock_acquire
+2026-12-16 10:00:07 [INFO] File descriptor table expanded to 4096 entries
+2026-12-16 10:00:08 [WARN] CPU core 3 frequency throttled due to thermal limit
+2026-12-16 10:00:09 [INFO] Process fork completed with PID 1042
+2026-12-16 10:00:10 [ERROR] Segmentation fault caught in child thread
+2026-12-16 10:00:11 [INFO] Inter-process communication pipe closed cleanly
+2026-12-16 10:00:12 [DEBUG] Cache miss rate on L2 cache: 2.1%

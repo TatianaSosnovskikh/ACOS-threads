@@ -6,33 +6,32 @@
 
 using namespace std;
 
-vector<string> find_substring_sequential(
-    const vector<string>& lines,
-    const string& pattern) 
+vector<size_t> find_substring_sequential(
+    const vector<string> &lines,
+    const string &pattern)
 {
-    vector<string> result;
+    vector<size_t> result;
 
-    vector<int> indices = simpleSearch(lines, pattern);
-    result.reserve(indices.size());
-
-    for (int index : indices)
+    for (size_t i = 0; i < lines.size(); ++i)
     {
-        result.push_back(lines[index - 1]);
+        if (lines[i].find(pattern) != string::npos)
+        {
+            result.push_back(i);
+        }
     }
-
     return result;
 }
 
-vector<string> find_substring_parallel(
-    const vector<string>& lines,
-    const string& pattern,
-    int num_threads) 
+vector<size_t> find_substring_parallel(
+    const vector<string> &lines,
+    const string &pattern,
+    int num_threads)
 {
     if (lines.empty()) {
         return {};
     }
 
-    if (num_threads <= 1) {
+    if (num_threads <= 0) {
         return find_substring_sequential(lines, pattern);
     }
 
@@ -43,7 +42,7 @@ vector<string> find_substring_parallel(
     vector<thread> threads;
     threads.reserve(threads_count);
 
-    vector<vector<string>> local_results(threads_count);
+    vector<vector<size_t>> local_results(threads_count);
 
     const size_t base = n / threads_count;
     const size_t rem = n % threads_count;
@@ -56,7 +55,7 @@ vector<string> find_substring_parallel(
         threads.emplace_back([&lines, &pattern, &local_results, t, begin, end]() {
             for (size_t i = begin; i < end; ++i) {
                 if (lines[i].find(pattern) != string::npos) {
-                    local_results[t].push_back(lines[i]);
+                    local_results[t].push_back(i);
                 }
             }
         });
@@ -75,7 +74,7 @@ vector<string> find_substring_parallel(
         total += part.size();
     }
 
-    vector<string> merged;
+    vector<size_t> merged;
     merged.reserve(total);
 
     for (const auto& part : local_results) {
@@ -83,19 +82,4 @@ vector<string> find_substring_parallel(
     }
 
     return merged;
-}
-
-vector<int> simpleSearch(
-    const vector<string>& data,
-    const string& pattern) 
-{
-    vector<int> result;
-
-    for (size_t i = 0; i < data.size(); ++i) {
-        if (data[i].find(pattern) != string::npos) {
-            result.push_back(static_cast<int>(i) + 1);
-        }
-    }
-
-    return result;
 }

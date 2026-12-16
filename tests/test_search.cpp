@@ -3,6 +3,8 @@
 #include <cassert>
 #include <cstddef>
 #include <iostream>
+#include <string>
+#include <vector>
 
 using namespace std;
 
@@ -12,7 +14,7 @@ void test_existing_substring() {
         "kernel thread scheduler",
         "memory paging"
     };
-    const vector<string> expected = {"kernel thread scheduler"};
+    const vector<size_t> expected = {1};
     const auto res = find_substring_parallel(lines, "thread", 2);
     assert(res == expected);
 }
@@ -35,11 +37,7 @@ void test_multiple_matches() {
         "warn: high load",
         "error: permission denied"
     };
-    const vector<string> expected = {
-        "error: disk timeout",
-        "error: network drop",
-        "error: permission denied"
-    };
+    const vector<size_t> expected = {0, 2, 4};
     const auto res = find_substring_parallel(lines, "error", 2);
     assert(res == expected);
 }
@@ -59,14 +57,14 @@ void test_empty_pattern() {
         "three",
         "four"
     };
-    const vector<string> expected = {"one", "", "three", "four"};
+    const vector<size_t> expected = {0, 1, 2, 3};
     const auto res = find_substring_parallel(lines, "", 2);
     assert(res == expected);
 }
 
 void test_single_element() {
     const vector<string> match_vec = {"single target line"};
-    const vector<string> expected_match = {"single target line"};
+    const vector<size_t> expected_match = {0};
     const auto res_match = find_substring_parallel(match_vec, "target", 4);
     assert(res_match == expected_match);
 
@@ -113,7 +111,7 @@ void test_more_threads_than_lines() {
         "line_one_miss",
         "line_two_hit"
     };
-    const vector<string> expected = {"line_zero_hit", "line_two_hit"};
+    const vector<size_t> expected = {0, 2};
     const auto res = find_substring_parallel(lines, "hit", 16);
     assert(res == expected);
 }
@@ -126,27 +124,23 @@ void test_duplicate_lines() {
         "dup_pattern_line",
         "dup_pattern_line"
     };
-    const vector<string> expected = {
-        "dup_pattern_line",
-        "dup_pattern_line",
-        "dup_pattern_line",
-        "dup_pattern_line"
-    };
+    const vector<size_t> expected = {0, 1, 3, 4};
     const auto res = find_substring_parallel(lines, "dup_pattern", 3);
     assert(res == expected);
 }
 
-void test_simple_search_compatibility() {
+void test_invalid_thread_counts()
+{
     const vector<string> lines = {
         "alpha",
         "beta match",
         "gamma",
         "delta match"
     };
-    const auto par = find_substring_parallel(lines, "match", 2);
-    const auto simple = simpleSearch(lines, "match");
-    assert(simple.size() == par.size());
-    assert(simple.size() == 2);
+    const auto seq = find_substring_sequential(lines, "match");
+    assert(find_substring_parallel(lines, "match", 0) == seq);
+    assert(find_substring_parallel(lines, "match", -1) == seq);
+    assert(find_substring_parallel(lines, "match", -8) == seq);
 }
 
 int main() {
@@ -160,7 +154,7 @@ int main() {
     test_multiple_threads_match_sequential();
     test_more_threads_than_lines();
     test_duplicate_lines();
-    test_simple_search_compatibility();
+    test_invalid_thread_counts();
 
     cout << "All 11 functional tests passed successfully.\n";
     return 0;
